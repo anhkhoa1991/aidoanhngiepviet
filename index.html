@@ -549,9 +549,19 @@
         </div>
         <button class="btn btn-gold btn-block field-full" type="submit" id="sendBtn">Gửi yêu cầu khảo sát</button>
         <p class="form-note field-full">
-          Gửi trực tiếp về hệ thống — bên mình gọi lại trong 15 phút.
+          Gửi yêu cầu — bên mình gọi lại trong 15 phút.
           Không tiện chờ, chị gọi <a href="tel:0933715559">0933 715 559</a>.
         </p>
+
+        <div class="form-fallback field-full" id="formFallback" hidden>
+          <strong>Chưa gửi được qua biểu mẫu.</strong>
+          <p>Chị chọn cách nhanh nhất ạ:</p>
+          <div class="fallback-actions">
+            <a class="btn btn-primary btn-sm" href="tel:0933715559">Gọi 0933 715 559</a>
+            <a class="btn btn-outline btn-sm" href="https://zalo.me/0933715559" target="_blank" rel="noopener">Chat Zalo</a>
+            <a class="btn btn-outline btn-sm" id="mailLink" href="mailto:hello@aidoanhngiepviet.com">Gửi email</a>
+          </div>
+        </div>
       </form>
     </div>
   </section>

@@ -316,9 +316,28 @@
       };
 
       var oldLabel = btn ? btn.textContent : "";
+      var fallback = document.getElementById("formFallback");
+      var mailLink = document.getElementById("mailLink");
+      if (fallback) fallback.hidden = true;
       if (btn) {
         btn.disabled = true;
         btn.textContent = "Đang gửi…";
+      }
+
+      function showFallback() {
+        if (mailLink) {
+          var subject = "Yêu cầu khảo sát spa";
+          var body =
+            "Xin chào AI Doanh Nghiệp Việt,\n\n" +
+            "Tôi là " + payload.name + ", điện thoại " + payload.phone + ".\n" +
+            (payload.spa ? "Spa: " + payload.spa + "\n" : "") +
+            (payload.city ? "Khu vực: " + payload.city + "\n" : "") +
+            (payload.note ? "Tôi đang mất tiền ở: " + payload.note + "\n" : "") +
+            "\nMong bên mình gọi lại giúp tôi.";
+          mailLink.href = "mailto:hello@aidoanhngiepviet.com?subject=" +
+            encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        }
+        if (fallback) fallback.hidden = false;
       }
 
       var ctrl = new AbortController();
@@ -344,10 +363,12 @@
           } else {
             var msg = (res.data && res.data.error) || "Chưa gửi được. Chị gọi 0933 715 559 giúp em nhé.";
             showToast(msg);
+            showFallback();
           }
         })
         .catch(function () {
           showToast("Chưa gửi được — chị gọi 0933 715 559 giúp em nhé.");
+          showFallback();
         })
         .then(function () {
           window.clearTimeout(timer);

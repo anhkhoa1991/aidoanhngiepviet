@@ -892,3 +892,18 @@ input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgb
 }
 
 
+
+/* khung dự phòng khi không có máy chủ */
+.form-fallback{
+  background:var(--mint-50);
+  border:1px solid var(--line-strong);
+  border-left:4px solid var(--gold-500);
+  border-radius:14px;
+  padding:16px 18px;
+  font-size:.86rem;
+  color:var(--ink-700);
+}
+.form-fallback[hidden]{display:none}
+.form-fallback strong{display:block;margin-bottom:2px;font-size:.92rem}
+.form-fallback p{margin:0 0 12px;color:var(--muted)}
+.fallback-actions{display:flex;flex-wrap:wrap;gap:8px}
