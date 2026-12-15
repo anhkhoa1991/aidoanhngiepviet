@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package.json ./
 COPY server.js ./
-COPY index.html robots.txt sitemap.xml ./
+COPY *.html robots.txt sitemap.xml ./
 COPY assets ./assets
 
 ENV PORT=8080

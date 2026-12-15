@@ -151,6 +151,20 @@ function serveStatic(req, res, pathname) {
     return;
   }
   fs.stat(filePath, (err, st) => {
+    if ((err || !st.isFile()) && !path.extname(filePath)) {
+      /* địa chỉ gọn: /chinh-sach-bao-mat -> chinh-sach-bao-mat.html */
+      const withHtml = filePath + ".html";
+      if (fs.existsSync(withHtml)) {
+        const ext = ".html";
+        res.writeHead(200, {
+          "Content-Type": MIME[ext],
+          "Content-Length": fs.statSync(withHtml).size,
+          "Cache-Control": "no-cache"
+        });
+        fs.createReadStream(withHtml).pipe(res);
+        return;
+      }
+    }
     if (err || !st.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Không tìm thấy trang.");
